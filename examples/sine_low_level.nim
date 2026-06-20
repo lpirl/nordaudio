@@ -22,7 +22,7 @@ template `+`[T](p: ptr T, off: int): ptr T =
 template `+=`[T](p: ptr T, off: int) =
   p = p + off
 
-proc testCallback*(inputBuffer: pointer; outputBuffer: pointer;
+proc testCallback*(inputBuffer: ConstPointer; outputBuffer: pointer;
                     framesPerBuffer: culong;
                     timeInfo: ptr StreamCallbackTimeInfo;
                     statusFlags: StreamCallbackFlags; userData: pointer): cint {.cdecl.} =

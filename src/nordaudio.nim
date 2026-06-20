@@ -2,6 +2,8 @@
 {.pragma: paHeader, header: "portaudio.h"}
 
 type
+  ConstPointer* {.importc: "const void*".} = pointer
+
   DeviceIndex* {.importc: "PaDeviceIndex", paHeader.} = cint ## \
   ## The type used to refer to audio devices. Values of this type usually range
   ## from 0 to (getDeviceCount()-1), and may also take on the paNoDevice and

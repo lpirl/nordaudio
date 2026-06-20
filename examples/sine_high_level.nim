@@ -27,7 +27,7 @@ proc callback(output: var openarray[float32], data: var TestData) =
       dec(data.right_phase, TABLE_SIZE)
     inc data.time
 
-proc cCallback*(inputBuffer: pointer; outputBuffer: pointer;
+proc cCallback*(inputBuffer: ConstPointer; outputBuffer: pointer;
                 framesPerBuffer: culong;
                 timeInfo: ptr StreamCallbackTimeInfo;
                 statusFlags: StreamCallbackFlags; userData: pointer): cint {.cdecl.} =
