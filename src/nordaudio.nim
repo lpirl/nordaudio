@@ -77,6 +77,15 @@ const
   paPrimeOutputBuffersUsingStreamCallback* = cast[StreamFlags](0x00000008)
   paPlatformSpecificFlags* = cast[StreamFlags](0xFFFF0000)
 
+  paFramesPerBufferUnspecified* = cast[StreamFlags](0)
+
+  paNoError* = 0
+  paInputUnderflow* = cast[StreamCallbackFlags](0x00000001)
+  paInputOverflow* = cast[StreamCallbackFlags](0x00000002)
+  paOutputUnderflow* = cast[StreamCallbackFlags](0x00000004)
+  paOutputOverflow* = cast[StreamCallbackFlags](0x00000008)
+  paPrimingOutput* = cast[StreamCallbackFlags](0x00000010)
+
 proc initialize*(): Error {.importc: "Pa_Initialize", paHeader, cdecl.}
 proc getDefaultOutputDevice*(): DeviceIndex {.importc: "Pa_GetDefaultOutputDevice", paHeader, cdecl.}
 proc getDefaultInputDevice*(): DeviceIndex {.importc: "Pa_GetDefaultInputDevice", paHeader, cdecl.}
