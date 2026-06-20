@@ -20,7 +20,7 @@ type
   Error* {.importc: "Pa$1", paHeader.} = cint
   HostApiIndex* {.importc: "Pa$1", paHeader.} = cint
 
-  StreamCallbackTimeInfo* {.bycopy, importc: "struct Pa$1", paHeader.} = object ## \
+  StreamCallbackTimeInfo* {.bycopy, importc: "const struct Pa$1", paHeader.} = object ## \
   ## Timing information for the buffers passed to the stream callback.
   ##
   ## Time values are expressed in seconds and are synchronised with the time base
